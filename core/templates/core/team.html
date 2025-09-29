@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Our Team &amp; Experience</h2>
+<div class="accordion">
+{% for d in team %}
+<details>
+<summary>
+<strong>{{ d.name }}</strong> — {{ d.title }} • {{ d.spec }} ({{ d.years }} yrs)
+</summary>
+<div class="details-body">
+<p>Responsibilities: Outpatient clinics, surgery, supervision, and care plans.</p>
+<p>Achievements: Publications, fellowships, quality improvement projects.</p>
+</div>
+</details>
+{% endfor %}
+</div>
+{% endblock %}

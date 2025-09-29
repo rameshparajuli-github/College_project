@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="hero">
+<div class="hero-inner">
+<h2 class="animate-pop">Clear Vision, Compassionate Care</h2>
+<p>Comprehensive ophthalmic services in Sydney with modern tech and a patient‑first approach.</p>
+<a class="btn" href="{% url 'contact' %}">Book an Appointment</a>
+</div>
+</section>
+
+
+<section class="grid three">
+<article class="card">
+<h3>Safety First</h3>
+
+<p>Evidence‑based protocols and sterile environments to protect every patient.</p>
+</article>
+<article class="card">
+<h3>Experienced Team</h3>
+<p>Fellowship‑trained specialists across cataract, refractive, glaucoma and retina.</p>
+</article>
+<article class="card">
+<h3>Flexible Access</h3>
+<p>Telehealth options, multilingual support and convenient appointment windows.</p>
+</article>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Facilities &amp; Technology</h2>
+<div class="grid two">
+{% for f in facilities %}
+<article class="card">
+<h3>{{ f.name }}</h3>
+<p>{{ f.feature }}</p>
+<div class="rating" aria-label="{{ f.rating }} out of 5 stars">
+{% for i in "12345"|make_list %}
+<span class="star {% if forloop.counter <= f.rating %}on{% endif %}">★</span>
+{% endfor %}
+</div>
+<div class="progress">
+<div class="bar" style="width: {{ f.rating|add:'0'|floatformat:0|add:'0'|floatformat }}0%;"></div>
+</div>
+</article>
+{% endfor %}
+</div>
+{% endblock %}

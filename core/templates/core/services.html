@@ -1,0 +1,28 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Services &amp; Specialties</h2>
+<div class="grid two">
+{% for s in services %}
+<article class="card service">
+<div class="icon">{{ s.icon }}</div>
+<h3>{{ s.name }}</h3>
+<p>{{ s.desc }}</p>
+<p><strong>Availability:</strong> {{ s.availability }}</p>
+</article>
+{% endfor %}
+</div>
+
+
+<table class="table">
+<thead><tr><th>Service</th><th>Availability</th><th>Notes</th></tr></thead>
+<tbody>
+{% for s in services %}
+<tr>
+<td>{{ s.name }}</td>
+<td>{{ s.availability }}</td>
+<td>{{ s.desc }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sydney Eye Care Hospital</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/normalize.css@8/normalize.css">
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script defer src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+<header class="topbar">
+<div class="container brand">
+<div class="logo" aria-label="logo">👁️</div>
+<div>
+<h1 class="site-title">Sydney Eye Care Hospital</h1>
+<p class="tagline">Advanced Ophthalmology &amp; Patient‑Centred Care</p>
+</div>
+</div>
+<nav class="nav container">
+<a href="{% url 'home' %}">Home</a>
+<a href="{% url 'services' %}">Services</a>
+<a href="{% url 'team' %}">Our Team</a>
+<a href="{% url 'facilities' %}">Facilities</a>
+<a class="btn" href="{% url 'contact' %}">Contact</a>
+</nav>
+</header>
+
+
+<main class="container">
+{% block content %}{% endblock %}
+</main>
+
+
+<footer class="footer">
+<div class="container">
+<small>© {{ now|default:2025 }} Sydney Eye Care Hospital • For education/demo use</small>
+</div>
+</footer>
+</body>
+</html>

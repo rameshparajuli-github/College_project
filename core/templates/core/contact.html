@@ -1,0 +1,42 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<h2>Contact Us</h2>
+<div class="grid two">
+<section>
+<h3>Details</h3>
+<ul class="contact-list">
+<li><strong>Address:</strong> 123 Vision Ave, Parramatta NSW 2150</li>
+<li><strong>Phone:</strong> (02) 9000 0000</li>
+<li><strong>Email:</strong> dev.rameshparajuli@gmail.com</li>
+<li><strong>Emergency:</strong> Call 000 (triple‑zero)</li>
+</ul>
+
+
+<div class="map-embed">
+<!-- Optional static Google map iframe (replace with your own embed if needed) -->
+<iframe title="Map" width="100%" height="220" style="border:0" loading="lazy" allowfullscreen
+referrerpolicy="no-referrer-when-downgrade"
+src="https://maps.google.com/maps?q=Parramatta%20NSW&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+</div>
+</section>
+
+
+
+<h2>Appointment / Enquiry</h2>
+
+{% if messages %}
+  {% for m in messages %}
+    <div class="alert">{{ m }}</div>
+  {% endfor %}
+{% endif %}
+
+<form method="post" id="contactForm" novalidate>
+  {% csrf_token %}
+  <div class="form-row">{{ form.name.label_tag }} {{ form.name }}</div>
+  <div class="form-row">{{ form.email.label_tag }} {{ form.email }}</div>
+  <div class="form-row">{{ form.subject.label_tag }} {{ form.subject }}</div>
+  <div class="form-row">{{ form.message.label_tag }} {{ form.message }}</div>
+  <button class="btn" type="submit">Send</button>
+</form>
+{% endblock %}
